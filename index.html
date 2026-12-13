@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ca" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Codi vermell: Escape room</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Big+Shoulders+Display:wght@700;900&display=swap">
+<style>
+:root{--bg:#e3e9ee;--card:#fbfdfe;--ink:#122030;--mut:#566676;--acc:#ff8a1f;--ai:#122030;--ok:#14855a;--bad:#c8102e;--line:#bfcbd5;--okbg:#d2f0e3;--badbg:#fbdadf;--g:0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1720;--card:#16252f;--ink:#e9f0f5;--mut:#9bb0bf;--ok:#4fd8a0;--bad:#ff6577;--line:#2a4256;--okbg:#124236;--badbg:#4a1a24}}
+:root[data-theme="dark"]{--bg:#0d1720;--card:#16252f;--ink:#e9f0f5;--mut:#9bb0bf;--ok:#4fd8a0;--bad:#ff6577;--line:#2a4256;--okbg:#124236;--badbg:#4a1a24}
+html,body{margin:0}
+body{background:var(--bg) linear-gradient(rgba(127,127,127,.09) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(127,127,127,.09) 1px,transparent 1px) 0 0/32px 32px;color:var(--ink);font:17px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+h1,h2,.hd{font-family:"Big Shoulders Display",Bahnschrift,"Arial Narrow",system-ui,sans-serif;font-weight:900;margin:0;letter-spacing:.01em}
+.wrap{max-width:800px;margin:0 auto;padding:16px;position:relative;z-index:1}
+#gz{position:fixed;left:0;right:0;bottom:0;height:calc(var(--g)*.55vh);background:linear-gradient(to top,rgba(150,210,40,.5),rgba(150,210,40,0));pointer-events:none;z-index:5;transition:height 1.6s ease}
+body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:6;box-shadow:inset 0 0 110px rgba(200,16,46,.55);animation:vg 1s infinite alternate}
+@keyframes vg{from{opacity:.2}to{opacity:1}}
+.stripe{height:14px;background:repeating-linear-gradient(-45deg,var(--acc) 0 14px,#122030 14px 28px);border-radius:3px}
+.alarm .stripe{animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.3}}
+h1{font-size:3.4rem;line-height:.95;margin:20px 0 12px;animation:fk 1.4s 1}
+@keyframes fk{0%,19%,22%,60%,64%,100%{opacity:1}20%,21%,62%{opacity:.15}}
+h2{font-size:1.9rem;line-height:1.1}
+.card{background:var(--card);border:2px solid var(--line);border-top:8px solid var(--acc);border-radius:8px;padding:20px;margin-top:14px;animation:up .4s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.mut{color:var(--mut);font-size:.92rem}
+.btn{background:var(--acc);color:var(--ai);border:2px solid var(--ink);border-radius:6px;font:inherit;font-weight:600;padding:10px 18px;cursor:pointer;margin:14px 8px 0 0}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+button:focus-visible,.opt:focus-within,.hs:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.lvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.lv{text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:8px;padding:14px;font:inherit;cursor:pointer;transition:.2s}
+.lv:hover{border-color:var(--acc);transform:translateY(-2px)}
+.lv .hd{font-size:1.5rem;display:block}
+.hud{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 14px;margin-top:10px}
+.tm{font:900 2.2rem/1 "Big Shoulders Display","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+.tm.low{color:var(--bad);background:var(--bg);padding:0 8px;border-radius:4px}
+.sb{background:none;border:0;font-size:1.3rem;cursor:pointer}
+.gb{flex-basis:100%;height:10px;background:rgba(127,127,127,.35);border-radius:5px;overflow:hidden}
+.gb b{display:block;height:100%;width:0;background:linear-gradient(90deg,#96d228,#e8a020,#c8102e);transition:width 1s linear}
+.map{display:flex;align-items:center;margin:14px 4px 0}
+.map s{flex:1;height:4px;background:var(--line)}
+.nd{width:46px;height:46px;border-radius:50%;border:3px solid var(--line);background:var(--card);display:grid;place-items:center;font:900 1.4rem "Big Shoulders Display",sans-serif;flex:none;overflow:hidden}
+.nd.cur{border-color:var(--acc);animation:pl 1.4s infinite}
+.nd.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.nd svg{display:block}.nd .lk{opacity:.4}
+@keyframes pl{50%{box-shadow:0 0 0 7px rgba(255,138,31,.3)}}
+.rb{display:flex;align-items:center;gap:14px}
+.q{font-weight:600;font-size:1.12rem;margin:8px 0 12px}
+.box{background:var(--bg);border:2px dashed var(--mut);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-size:.95rem}
+.opts{display:grid;gap:9px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.opt{display:block;text-align:left;width:100%;box-sizing:border-box;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:8px;padding:11px 14px;font:inherit;cursor:pointer;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad);animation:sk .3s}
+@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tile{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.95rem}
+.tile input{position:absolute;opacity:0}
+.tile .ic svg{width:64px;height:64px;display:block}
+.tile:has(input:checked){border-color:var(--acc);background:var(--card);box-shadow:0 0 0 3px var(--acc)}
+.mt{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.col{display:flex;flex-direction:column;gap:8px}
+.mi{display:flex;flex-direction:column;align-items:center;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:8px;padding:5px;cursor:grab;font:inherit;min-height:84px;justify-content:center}
+.mi small{font-size:.75rem;font-weight:600;min-height:1em}
+.mi.sel{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
+.mi.ok{background:var(--okbg);border-color:var(--ok);cursor:default}
+.col .opt{min-height:84px;display:flex;align-items:center;font-size:.9rem;padding:6px 10px}
+.mi.t{flex-direction:row;gap:8px;min-height:0;padding:10px 12px}
+.scene{width:100%;height:auto;border:2px solid var(--ink);border-radius:6px;display:block}
+.hs{fill:transparent;cursor:pointer}.hs.f{fill:rgba(200,16,46,.28);stroke:#c8102e;stroke-width:3}
+.hint{border-left:6px solid var(--acc);background:var(--bg);padding:10px 14px;margin-top:14px;border-radius:0 6px 6px 0}
+.big{font:900 5rem/1 "Big Shoulders Display",sans-serif;text-align:center;color:var(--ai);background:var(--acc);border-radius:8px;padding:10px;margin:12px 0}
+.slots,.keys{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.slots i{width:52px;height:64px;border:3px solid var(--ink);border-radius:6px;display:grid;place-items:center;font:900 2.2rem "Big Shoulders Display",sans-serif;font-style:normal;background:var(--bg)}
+.pad{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center}
+.key{font:900 1.6rem "Big Shoulders Display",sans-serif;width:56px;height:56px;padding:0;margin:0}
+.pad .key{width:64px}
+#fl{position:fixed;left:50%;top:80px;transform:translateX(-50%);background:var(--bad);color:#fff;font-weight:600;padding:8px 18px;border-radius:6px;z-index:9;pointer-events:none}
+ul.rc{padding-left:20px;margin:8px 0}ul.rc li{margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 0 0,rgba(255,110,20,.32),transparent 38%),radial-gradient(circle at 100% 0,rgba(255,110,20,.32),transparent 38%);animation:bk 2s infinite alternate}
+@keyframes bk{from{opacity:.25}to{opacity:1}}
+.hb{background:transparent;color:var(--bg);border:1px solid var(--bg);border-radius:5px;font:inherit;font-size:.85rem;padding:3px 8px;cursor:pointer}
+.bars{flex-basis:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bars label{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+.gb b.cb{background:linear-gradient(90deg,#3ddc97,#f2c230,#c8102e)}
+.lt{display:flex;gap:4px}.lt i{font:900 1rem "Big Shoulders Display",sans-serif;font-style:normal;width:24px;height:26px;display:grid;place-items:center;border:2px dashed var(--mut);border-radius:4px}.lt i.on{border:2px solid var(--acc);background:var(--acc);color:var(--ai)}
+.cine{padding:10px 0}.ln{opacity:0;animation:up .8s forwards;animation-delay:var(--d)}
+.siren{display:block;width:70px;height:70px;border-radius:50%;margin:10px auto;background:radial-gradient(circle,#ff5a1f 0 30%,#7a1d0b 70%);animation:sr 1s infinite alternate;box-shadow:0 0 50px #ff5a1f}
+@keyframes sr{to{filter:brightness(.4);box-shadow:0 0 10px #ff5a1f}}
+.rad{border-left:6px solid var(--bad);background:var(--bg);padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:.95rem}
+.toast{position:fixed;left:12px;right:12px;bottom:12px;max-width:430px;background:var(--ink);color:var(--bg);border-left:6px solid var(--acc);padding:10px 14px;border-radius:6px;z-index:8;transform:translateY(160%);transition:transform .4s}.toast.on{transform:none}
+#ov{position:fixed;inset:0;background:rgba(6,12,16,.9);z-index:20;display:grid;place-items:center;padding:16px}#ov[hidden]{display:none}
+.ovc{background:var(--card);border:2px solid var(--acc);border-radius:8px;padding:20px;max-width:560px;width:100%;max-height:85vh;overflow:auto}
+.it{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border-bottom:1px solid var(--line);padding:8px 0}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.rt{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--bg);color:var(--ink);border:3px solid var(--line);border-radius:8px;padding:14px 8px;font:inherit;cursor:pointer;min-height:150px}
+.rt b{font:900 1.3rem "Big Shoulders Display",sans-serif}.rt small{color:var(--mut)}
+.rt.cur{border-color:var(--acc);animation:pl 1.4s infinite}.rt.done{background:var(--okbg);border-color:var(--ok)}.rt.lk{opacity:.45;filter:grayscale(1);cursor:not-allowed}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:7;background:radial-gradient(circle,rgba(79,216,160,.55),transparent 70%);animation:fxo .9s forwards}@keyframes fxo{to{opacity:0}}
+.medal{width:96px;height:96px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font:900 1.2rem "Big Shoulders Display",sans-serif;color:#122030;border:6px solid rgba(0,0,0,.25)}
+.m3{background:radial-gradient(#ffe27a,#d39a00)}.m2{background:radial-gradient(#f2f5f7,#9aa6ae)}.m1{background:radial-gradient(#e9a76b,#a45a1f)}.m0{background:#5b6b78;color:#fff}
+.perf{color:var(--ok)}.emer{color:var(--acc)}.fail{color:var(--bad)}
+.ins{text-transform:uppercase;letter-spacing:.08em;margin-top:8px}
+.hs:hover{stroke:#fff;stroke-width:3}
+.mi.pk{min-height:60px}
+
+/* FIX FONS FOSC: el color de fons es declara separat de les capes d'imatge */
+:root, html[data-theme="dark"] {
+  color-scheme: dark !important;
+  --bg: #0d1720 !important;
+  --card: #16252f !important;
+  --ink: #e9f0f5 !important;
+  --mut: #9bb0bf !important;
+  --ai: #122030 !important;
+  --line: #2a4256 !important;
+  --ok: #4fd8a0 !important;
+  --bad: #ff6577 !important;
+  --okbg: #124236 !important;
+  --badbg: #4a1a24 !important;
+}
+html, body {
+  background-color: #0d1720 !important;
+}
+body {
+  background-image: linear-gradient(rgba(127,127,127,.09) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(127,127,127,.09) 1px, transparent 1px) !important;
+  background-size: 32px 32px !important;
+  background-position: 0 0, 0 0 !important;
+  background-repeat: repeat !important;
+}
+
+</style>
+</head>
+<body>
+<div id="gz"></div>
+<div class="wrap" id="app"></div><div id="rd" class="toast" role="status"></div><div id="ov" hidden role="dialog" aria-modal="true"><div class="ovc" id="ovc"></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+let snd=1,ac;
+function bp(f,d=.12){if(!snd)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const gas=v=>document.documentElement.style.setProperty(`--g`,v);
+const FL=`M50 20C52 32 66 38 64 56 63 67 57 75 50 75 42 75 36 68 36 58 36 49 42 45 44 36 47 42 49 44 50 44 52 36 51 28 50 20Z`;
+const K=`stroke="currentColor"`;
+/* Símbols (caixa 100×100). Formes i colors segons Directiva 92/58/CEE (RD 485/1997) i Reglament CLP; dibuixats com a SVG propi. */
+const P={
+g1:`<circle cx="44" cy="60" r="15"/><path d="M54 49 64 40" ${K} stroke-width="4"/><path d="M68 22V30M80 34H72M77 25 71 31M77 43 71 37M59 25 65 31" ${K} stroke-width="3"/>`,
+g2:`<path d="${FL}"/>`,
+g3:`<path transform="translate(25 18) scale(.5)" d="${FL}"/><circle cx="50" cy="68" r="11" fill="none" ${K} stroke-width="5"/><path d="M36 83H64" ${K} stroke-width="5"/>`,
+g4:`<rect x="38" y="38" width="24" height="42" rx="11"/><rect x="45" y="26" width="10" height="14"/>`,
+g5:`<path d="M24 26 36 22 40 34 28 38Z"/><path d="M52 24 64 28 60 40 48 36Z"/><circle cx="32" cy="46" r="2.5"/><circle cx="56" cy="48" r="2.5"/><path d="M20 78H46V72H20ZM58 78H80V72H64L62 54 56 52 54 66 58 70Z"/>`,
+g6:`<circle cx="50" cy="42" r="15"/><rect x="43" y="52" width="14" height="10" rx="2"/><circle cx="44" cy="42" r="4" fill="var(--c)"/><circle cx="56" cy="42" r="4" fill="var(--c)"/><path d="M30 62 70 82M70 62 30 82" ${K} stroke-width="5" stroke-linecap="round"/>`,
+g7:`<path d="M45 22H55L53.5 58H46.5Z"/><circle cx="50" cy="70" r="5.5"/>`,
+g8:`<circle cx="50" cy="30" r="8"/><path d="M30 78C30 52 40 42 50 42 60 42 70 52 70 78Z"/><path d="M50 50 52.4 56 59 56.5 54 60.5 55.6 67 50 63.5 44.4 67 46 60.5 41 56.5 47.6 56Z" fill="var(--c)"/>`,
+g9:`<path d="M30 74V46M30 58 22 50M30 54 38 44M30 48 26 40" ${K} stroke-width="3" fill="none"/><ellipse cx="64" cy="62" rx="11" ry="6"/><path d="M54 62 46 56V68Z"/><path d="M18 78H82" ${K} stroke-width="3"/>`,
+bio:`${[0,120,240].map(r=>`<g transform="rotate(${r} 50 50)"><circle cx="50" cy="30" r="15" fill="none" ${K} stroke-width="7"/><path d="M50 50V8" stroke="var(--c)" stroke-width="3" transform="rotate(60 50 50)"/></g>`).join(``)}<circle cx="50" cy="50" r="8" fill="var(--c)" ${K} stroke-width="5"/>`,
+x:`<path d="M30 32 70 78M70 32 30 78" ${K} stroke-width="9"/>`,
+ext:`<rect x="40" y="38" width="22" height="42" rx="6"/><rect x="46" y="28" width="10" height="12"/><path d="M56 30H66L72 40M62 38V62" fill="none" ${K} stroke-width="4"/>`,
+gog:`<rect x="24" y="38" width="23" height="24" rx="10"/><rect x="53" y="38" width="23" height="24" rx="10"/><path d="M47 49H53M24 50H17M76 50H83" ${K} stroke-width="4"/>`,
+glv:`<path d="M36 80V58L30 46 35 43 41 50V28H46V46V24H51V46V28H56V48L58 36 63 38 62 60 68 68V80Z"/>`,
+coat:`<path d="M37 24 50 38 63 24 77 34 71 52 65 48V80H35V48L29 52 23 34Z"/>`,
+boot:`<path d="M36 22H54V52L74 60V78H36Z"/>`,
+food:`<path d="M30 30H46L43 64H33Z"/><path d="M58 28V66M54 28V42M62 28V42M54 42H62" ${K} stroke-width="3"/>`,
+aid:`<path d="M42 26H58V42H74V58H58V74H42V58H26V42H42Z"/>`,
+exit:`<circle cx="44" cy="28" r="6"/><path d="M42 38 54 42 62 56M50 42 34 50M52 44 46 58 32 64M54 52 58 68 70 72" fill="none" ${K} stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
+eye:`<path d="M30 38H70M36 38V30M64 38V30" ${K} stroke-width="5"/><g fill="currentColor"><circle cx="38" cy="52" r="3"/><circle cx="50" cy="56" r="3"/><circle cx="62" cy="52" r="3"/><circle cx="38" cy="66" r="3"/><circle cx="62" cy="66" r="3"/></g>`};
+const SHP={
+clp:[`<path d="M50 4 96 50 50 96 4 50Z" fill="#fff" stroke="#d6001c" stroke-width="9"/>`,`translate(12 12) scale(.76)`,`#000`,`#fff`],
+warn:[`<path d="M50 7 94 86H6Z" fill="#fbc400" stroke="#000" stroke-width="6" stroke-linejoin="round"/>`,`translate(22 30) scale(.55)`,`#000`,`#fbc400`],
+mand:[`<circle cx="50" cy="50" r="46" fill="#005eb8"/>`,`translate(14 14) scale(.72)`,`#fff`,`#005eb8`],
+proh:[`<circle cx="50" cy="50" r="42" fill="#fff" stroke="#d6001c" stroke-width="9"/>`,`translate(16 16) scale(.68)`,`#000`,`#fff`],
+fire:[`<rect x="4" y="12" width="92" height="76" rx="6" fill="#d6001c"/>`,`translate(10 12) scale(.8)`,`#fff`,`#d6001c`],
+safe:[`<rect x="4" y="12" width="92" height="76" rx="6" fill="#00853f"/>`,`translate(10 12) scale(.8)`,`#fff`,`#00853f`]};
+function sg(k,s,a=``){const [b,t,c,u]=SHP[k];return `<svg viewBox="0 0 100 100" width="52" height="52" aria-hidden="true" ${a}>${b}<g transform="${t}" style="color:${c};--c:${u}" fill="currentColor">${P[s]}</g>${k==`proh`?`<path d="M21 21 79 79" stroke="#d6001c" stroke-width="9"/>`:``}</svg>`}
+const G9=[1,2,3,4,5,6,7,8,9].map(n=>`g${n}`);
+const LV={f:{n:`Becari`,s:[`mand`,`gog`],t:1200,h:4,p:0,d:`20 min · 4 pistes · sense penalització per error`},m:{n:`Tècnic`,s:[`mand`,`glv`],t:900,h:3,p:20,d:`15 min · 3 pistes · cada error resta 20 s`},d:{n:`Cap de seguretat`,s:[`mand`,`coat`],t:600,h:2,p:40,d:`10 min · 2 pistes · cada error resta 40 s i no s’indica què falla`}};
+const MEAN={g1:`Explosiu`,g2:`Inflamable`,g3:`Comburent: pot provocar o agreujar un incendi`,g4:`Gas a pressió`,g5:`Corrosiu: metalls, pell i ulls`,g6:`Toxicitat aguda: tòxic o mortal`,g7:`Irritant, nociu o sensibilitzant de la pell`,g8:`Perill greu per a la salut (p. ex. cancerigen, mutagen)`,g9:`Perillós per al medi ambient aquàtic`};
+const A9={};G9.forEach(g=>A9[g]=g);
+const LAB=`<rect width="600" height="300" fill="#dde5ea"/><rect y="250" width="600" height="50" fill="#98a6af"/><rect x="20" y="170" width="330" height="12" fill="#56677a"/><rect x="30" y="182" width="8" height="68" fill="#56677a"/><rect x="332" y="182" width="8" height="68" fill="#56677a"/><rect x="50" y="108" width="64" height="42" rx="3" fill="#1b2733"/><rect x="76" y="150" width="12" height="14" fill="#56677a"/><rect x="40" y="162" width="90" height="8" rx="2" fill="#8794a0"/><rect x="150" y="150" width="40" height="20" rx="4" fill="#2b3a48"/><path d="M158 150 170 140 182 150" fill="none" stroke="#2b3a48" stroke-width="4"/><rect x="225" y="156" width="50" height="14" fill="#fff" stroke="#999"/><rect x="305" y="132" width="26" height="38" rx="6" fill="#e8c21a"/><rect x="312" y="120" width="12" height="14" fill="#e8c21a"/><rect x="20" y="96" width="210" height="7" fill="#56677a"/><rect x="32" y="56" width="26" height="40" rx="4" fill="#fff" stroke="#555"/><text x="45" y="80" font-size="6.5" text-anchor="middle">Lleixiva</text><rect x="66" y="56" width="26" height="40" rx="4" fill="#fff" stroke="#555"/><text x="79" y="80" font-size="6.5" text-anchor="middle">Amoníac</text><rect x="130" y="56" width="26" height="40" rx="4" fill="#fff" stroke="#555"/>${sg(`clp`,`g7`,`x="131" y="62" width="24" height="24"`)}<rect x="395" y="90" width="130" height="115" fill="#b5c4cd" stroke="#56677a" stroke-width="4"/><rect x="405" y="100" width="110" height="28" fill="#c9d3da" stroke="#56677a"/><rect x="405" y="132" width="110" height="28" fill="#c9d3da" stroke="#56677a"/><rect x="405" y="164" width="110" height="28" fill="#c9d3da" stroke="#56677a"/><rect x="452" y="110" width="16" height="5" fill="#56677a"/><rect x="452" y="142" width="16" height="5" fill="#56677a"/><rect x="452" y="174" width="16" height="5" fill="#56677a"/>${sg(`fire`,`ext`,`x="352" y="186" width="40" height="40"`)}<rect x="364" y="226" width="14" height="24" rx="5" fill="#d6001c"/><rect x="545" y="140" width="45" height="110" fill="#c9d3da" stroke="#56677a" stroke-width="3"/>${sg(`safe`,`exit`,`x="548" y="104" width="40" height="32"`)}<rect x="520" y="200" width="45" height="50" fill="#c19a6b"/><rect x="535" y="160" width="40" height="40" fill="#b08655"/><rect x="430" y="224" width="34" height="26" rx="3" fill="#6b7a88"/><rect x="427" y="220" width="40" height="6" fill="#56677a"/><rect x="225" y="236" width="70" height="10" rx="3" fill="#e8e8e8" stroke="#555"/><path d="M235 236V222M250 236V218M265 236V224M280 236V220M295 241H335" stroke="#222" stroke-width="3" fill="none"/><path d="M120 262C160 252 200 272 240 262S310 252 350 264" fill="none" stroke="#222" stroke-width="5"/>`;
+const HS=[[395,90,130,115,0,`Això està bé: arxivador ordenat amb els calaixos tancats.`],[350,186,46,66,0,`Això està bé: extintor senyalitzat i accessible.`],[426,218,42,34,0,`Això està bé: paperera amb tapa per a residus comuns.`],[126,52,34,46,0,`Això està bé: producte de neteja ben etiquetat amb el seu pictograma.`],
+[120,248,230,26,1,`Error: un cable pel terra, al pas, és un risc de caiguda.`],[215,222,92,28,1,`Error: una regleta sobrecarregada pot escalfar-se i provocar un incendi.`],[300,116,36,56,1,`Error: un envàs d’aliments amb producte de neteja sense etiquetar provoca ingestions accidentals.`],[26,52,72,48,1,`Error: lleixiva i amoníac junts; si es barregen, desprenen gasos tòxics.`],[515,155,65,100,1,`Error: la sortida d’emergència ha d’estar sempre lliure.`]];
+const ROOMS=[
+{n:`Magatzem de neteja`,ic:[`clp`,`g6`],l:`I`,rw:[`card`,`fds`],rd:[`Marta, recepció`,`Aquí Marta. Hi ha un vessament al magatzem de neteja. No toqueu res que no sigui identificat: llegiu les etiquetes. Quan acabeu, agafeu la targeta d’accés.`],s:`Un bidó de producte de neteja s’ha bolcat i l’alarma s’ha activat. El tauler només s’obre si identifiqueu els pictogrames de perill de les etiquetes.`,
+ st:[{t:`match`,q:`Arrossegueu (o toqueu) cada pictograma CLP fins al seu significat.`,it:G9.map(g=>[g,sg(`clp`,g,`width="62" height="62"`)]),tg:G9.map(g=>[g,MEAN[g]]),a:A9,lab:g=>g.toUpperCase().replace(`G`,`GHS0`),h:`Tots són rombes amb vora vermella. La calavera és la toxicitat aguda; la flama sobre un cercle és el comburent.`},
+ {t:`code`,q:`El tauler demana un codi: els números GHS dels pictogrames de toxicitat aguda, corrosiu i comburent, en aquest ordre (dues xifres cada un).`,code:`060503`,ref:G9.map(g=>`<span class="mi">${sg(`clp`,g,`width="40" height="40"`)}<small>GHS0${g[1]}</small></span>`).join(``),h:`Mireu el número sota cada pictograma: toxicitat aguda, corrosiu, comburent.`}],
+ e:`Els nou pictogrames CLP (rombe amb vora vermella) resumeixen el perill del producte, i el número GHS els identifica.`,m:`Llegir l’etiqueta i la fitxa de dades de seguretat abans d’usar un producte i no acceptar envasos sense etiquetar.`},
+{n:`Zona d’impressores`,ic:[`mand`,`glv`],l:`F`,rw:[`epi`],rd:[`Jordi, manteniment`,`Jordi aquí. A la zona d’impressores cal equipar-se per netejar els corrons amb dissolvent. Obriu la fitxa de l’acetona a la motxilla: el guant el decideix la fitxa, no la intuïció.`],s:`La porta de la zona d’impressores exigeix anar ben equipat. Primer l’EPI per a un producte concret; després, comprovar que la senyalització és correcta.`,
+ st:[{t:`multi`,q:`Cal netejar els corrons de la fotocopiadora amb acetona (inflamable i irritant: GHS02 i GHS07). Llegiu la fitxa i marqueu TOTES les mesures adequades.`,box:`Consulteu la fitxa de dades de seguretat de l’acetona a la <b>motxilla</b> (botó Motxilla): el guant adequat l’indica la fitxa.`,
+  o:[[sg(`mand`,`gog`),`Ulleres de muntura integral`,1],[sg(`mand`,`glv`),`Guants de cautxú butil (segons la fitxa)`,1],[sg(`mand`,`coat`),`Bata de màniga llarga`,1],[sg(`mand`,`boot`),`Calçat tancat`,1],[``,`Treballar en un espai ben ventilat, lluny de focus d’ignició`,1],[``,`Guants de nitril fi, “que valen per a tot”`,0,`Cap guant val per a tot: l’acetona travessa ràpidament el nitril fi; cal mirar la fitxa.`],[``,`Guants de làtex`,0,`El làtex no resisteix l’acetona en contacte prolongat segons la fitxa.`],[``,`Mascareta quirúrgica contra els vapors`,0,`No filtra vapors orgànics: primer ventilació i lluny de focus d’ignició.`],[``,`Sandàlies`,0,`Deixen els peus exposats a esquitxades.`]],h:`La fitxa mana: material del guant concret. I les mesures col·lectives (ventilació) van abans de l’EPI.`},
+ {t:`multi`,q:`Hi ha senyals amb forma o color incorrectes. Marqueu NOMÉS les incorrectes.`,o:[[sg(`mand`,`gog`),`Obligatori: protecció ocular`,0],[sg(`proh`,`gog`),`Obligatori: protecció ocular`,1],[sg(`warn`,`bio`),`Perill: risc biològic`,0],[sg(`mand`,`bio`),`Perill: risc biològic`,1],[sg(`safe`,`aid`),`Primers auxilis`,0],[sg(`mand`,`aid`),`Primers auxilis`,1],[sg(`warn`,`glv`),`Obligatori: guants`,1],[sg(`proh`,`food`),`Prohibit menjar i beure`,0],[sg(`fire`,`ext`),`Extintor`,0],[sg(`warn`,`ext`),`Extintor`,1]],h:`Prohibició: cercle vermell. Advertència: triangle groc. Obligació: cercle blau. Contra incendis: vermell. Salvament i primers auxilis: verd.`}],
+ e:`Cap guant serveix per a tot: el material i el temps de resistència depenen del producte i els indica la fitxa (secció 8). Els senyals tenen un codi fix de forma i color perquè es llegeixin d’un cop d’ull.`,m:`Aplicar primer mesures col·lectives (ventilació) i després l’EPI, canviar els guants danyats o saturats i mantenir la senyalització en bon estat.`},
+{n:`Sala de reunions`,ic:[`warn`,`bio`],l:`R`,rw:[`key`,`inf`],rd:[`Núria, infermeria`,`Núria: un company s’ha punxat. Primer la ferida, després l’avís. No toqueu res brut o amb fluids sense protecció.`],s:`Un company s’ha punxat amb una agulla trobada a la paperera de la sala de reunions. El sistema bloqueja la sortida fins que s’apliqui el protocol i es classifiquin els residus.`,
+ st:[{t:`order`,q:`Toqueu els passos de l’actuació en l’ordre correcte.`,st:[`Aturar la tasca i rentar la ferida amb aigua i sabó, deixant sagnar sense fregar ni esprémer`,`Desinfectar la zona amb un antisèptic`,`Avisar i anar de seguida al servei mèdic o de prevenció perquè valorin el risc`,`Notificar i registrar l’accident i identificar-ne la causa`],h:`Primer es neteja la ferida; després, valoració mèdica urgent; al final, registre i causes.`},
+ {t:`match`,q:`Classifiqueu els residus: toqueu un element i després el contenidor correcte.`,multi:1,it:[[`a`,`<span>Agulla trobada a la paperera</span>`],[`p`,`<span>Gasa amb sang de la farmaciola</span>`],[`g`,`<span>Guants contaminats amb fluids corporals</span>`],[`o`,`<span>Paper d’oficina net</span>`],[`b`,`<span>Xeringa trobada al lavabo</span>`]],tg:[[`c`,`Contenidor rígid per a objectes punxants i tallants`],[`r`,`Residu biosanitari en contenidor senyalitzat`],[`n`,`Residu comú`]],a:{a:`c`,b:`c`,p:`r`,g:`r`,o:`n`},h:`Els objectes que punxen o tallen sempre van a un contenidor rígid. El material contaminat no va a la paperera comuna.`},
+ {t:`quiz`,qs:[{g:sg(`warn`,`bio`,`width="70" height="70"`),q:`Un company ha vomitat a la sala de reunions i hi ha fluids a la taula i a la moqueta. Què feu?`,o:[`Aïllar la zona, avisar el servei de neteja o el responsable i netejar només amb guants i el protocol del centre`,`Netejar-ho de pressa amb les mans nues i un drap`,`Tapar-ho amb papers i continuar la reunió`,`Passar-hi l’aspiradora perquè desaparegui`],a:0,f:`Els fluids poden contenir microorganismes: sense protecció ni protocol la contaminació s’estén; cal aïllar, avisar i desinfectar amb guants.`,c:25}],h:`Primer aïllar i avisar; després descontaminar amb EPI i seguint el protocol.`},
+ {t:`sym`,q:`Panell de seguretat: premeu els símbols en aquest ordre: 1) advertència de risc biològic, 2) obligació de protecció ocular, 3) prohibició de menjar i beure.`,o:[[`warn`,`bio`,`advertència de risc biològic`],[`mand`,`gog`,`obligació de protecció ocular`],[`proh`,`food`,`prohibició de menjar i beure`],[`mand`,`bio`,`obligació amb símbol biològic`],[`warn`,`glv`,`advertència amb guants`],[`safe`,`aid`,`primers auxilis`]],a:[0,1,2],h:`Triangle groc, cercle blau i cercle amb franja vermella.`}],
+ e:`Davant d’una exposició, el temps compta: rentar, desinfectar i avisar perquè es valori el risc i, si cal, un tractament preventiu. Els residus es separen segons el perill.`,m:`Contenidors rígids per a punxants, no tocar res punxant amb les mans, bona higiene de mans, protocol d’accident biològic visible i vacunació quan s’escaigui.`},
+{n:`Arxiu i despatx d’administració`,ic:[`warn`,`g7`],l:`U`,rw:[`etq`,`cod`],rd:[`Pau, vigilància`,`Pau, per les càmeres: veig coses que no haurien d’estar aquí. Busqueu els cinc errors i no perdeu temps amb el que és correcte.`],s:`La càmera de seguretat mostra l’arxiu i el despatx d’administració. Hi ha pràctiques perilloses que han provocat l’incident.`,
+ st:[{t:`scene`,q:`Toqueu a la imatge els 5 errors de seguretat. Compte: no tot és un error.`,h:`Busqueu cables, endolls, un envàs sospitós, productes incompatibles i una via d’evacuació.`}],
+ e:`Els cinc errors: cable pel terra al pas, regleta d’endolls sobrecarregada, envàs d’aliments amb producte de neteja sense etiqueta, lleixiva i amoníac junts (en barrejar-los es desprenen gasos tòxics) i sortida d’emergència obstruïda.`,m:`Etiquetar tots els envasos, emmagatzemar per compatibilitat (fitxa, secció 7), no sobrecarregar endolls, recollir els cables i mantenir les vies d’evacuació sempre lliures.`},
+{n:`Recepció i passadissos`,ic:[`safe`,`aid`],l:`G`,rd:[`Marta, recepció`,`Darrer tram. Protegiu les persones, aïlleu la zona i aviseu: el comunicat de la motxilla té el codi de la porta.`],s:`Últim tram. El tauler de control de la recepció planteja emergències reals. Cada decisió compta.`,
+ st:[{t:`quiz`,qs:[{g:sg(`warn`,`g7`,`width="70" height="70"`),q:`Es vessa un producte de neteja sense identificar. Aïlleu la zona sense improvisar: què feu primer? (L’etiqueta és a la motxilla.)`,o:[`Avisar, allunyar-se i consultar l’etiqueta i la fitxa de dades de seguretat`,`Eixugar-lo amb paper i llençar-lo a les escombraries`,`Tirar-hi aigua sense saber què és`,`Ensumar-lo per identificar-lo`],a:0,f:`Sense saber què és, no es neteja ni s’hi tira aigua: podria reaccionar (gas, calor o foc).`,c:25},
+ {g:sg(`clp`,`g5`,`width="70" height="70"`),q:`Us esquitxa un producte corrosiu als ulls.`,o:[`Fregar-se els ulls amb força`,`Rentar-los amb aigua abundant almenys 15 minuts al rentaulls, amb les parpelles obertes, i demanar atenció mèdica`,`Esperar a veure si passa`,`Posar-se qualsevol col·liri`],a:1,f:`Fregar-se els ulls o esperar agreuja la lesió: cal esbandir de seguida i portar la fitxa al metge.`,c:20},
+ {g:sg(`safe`,`exit`,`width="70" height="70"`),q:`Una regleta sobrecarregada comença a fumar i hi ha un foc petit.`,o:[`Tirar-hi aigua`,`Donar l’alarma i, només si és segur i se sap fer servir, usar l’extintor adequat; si no, evacuar per les senyals verdes`,`Recollir els documents abans de sortir`,`Apagar els llums i amagar-se`],a:1,f:`L’aigua condueix l’electricitat i no s’ha de perdre temps: alarma i evacuació.`,c:15},{g:sg(`fire`,`ext`,`width="70" height="70"`),q:`S’activa l’alarma de fuga de gas de la cuina de l’oficina i es nota olor de gas.`,o:[`Encendre un llum per veure millor`,`Evacuar per la via senyalitzada, no accionar interruptors i avisar el responsable i el 112`,`Buscar l’origen amb una flama`,`Quedar-se a la sala esperant que ho resolguin`],a:1,f:`Una espurna o una flama pot inflamar el gas: la prioritat és evacuar, no generar ignició i avisar.`,c:25}],h:`En una emergència: protegir les persones, donar l’alarma i no improvisar amb productes que no coneixeu.`},
+ {t:`code`,q:`Per obrir la sortida de seguretat cal el codi del comunicat intern de la motxilla.`,code:`112`,h:`És un número de tres xifres que funciona a tota la Unió Europea.`}],
+ e:`En una emergència primer es protegeixen les persones, es dona l’alarma i es truca al 112; no s’improvisa amb productes desconeguts. Rentar els ulls almenys 15 minuts és la pauta habitual, però seguiu sempre la fitxa del producte.`,m:`Rentaulls d’emergència i extintors accessibles i revisats, simulacres periòdics, endolls i cables en ordre i fitxes de seguretat sempre a l’abast.`}];
+let S,timer;
+const REQ=[0,`card`,`epi`,`key`,`etq`];
+const ITEMS={card:[`Targeta d’accés`,`Obre la porta de la zona d’impressores.`],
+fds:[`FDS: acetona`,`Document · fitxa de dades de seguretat`,`<b>Fitxa de dades de seguretat: acetona (extracte simulat per al joc)</b><br>Secció 2: líquid inflamable (GHS02) i irritant per als ulls (GHS07).<br>Secció 7: lluny de focus d’ignició; no emmagatzemar amb comburents.<br>Secció 8: <b>mans</b>: guants de cautxú butil; el nitril fi i el làtex no són adequats en contacte prolongat. <b>Ulls</b>: ulleres de muntura integral. <b>Controls tècnics</b>: ventilació general o local, lluny de focus d’ignició.`],
+epi:[`EPI complet`,`Ulleres, guants i bata. Redueix a la meitat la contaminació per errors i obre la sala de reunions.`],
+key:[`Clau de seguretat`,`Obre la porta de l’arxiu i del despatx d’administració.`],
+inf:[`Informe d’accident`,`Document · informe intern`,`<b>Informe intern (simulat):</b> una persona de neteja es va punxar amb una xeringa abandonada en una paperera i va trigar a avisar. Mesures: no manipular punxants amb les mans, contenidors rígids i avisar de seguida al servei de prevenció.`],
+etq:[`Etiqueta del producte`,`Document · etiqueta`,`<b>Etiqueta (simulada):</b> àcid corrosiu. Pictogrames GHS05 i GHS07. Provoca cremades greus a la pell i lesions oculars. Ús amb protecció d’ulls i mans. En cas de contacte amb els ulls, esbandir amb aigua durant molts minuts. Consulteu la FDS.`],
+cod:[`Comunicat intern`,`Document · comunicat`,`<b>Comunicat intern:</b> en una emergència, protegir les persones, aïllar la zona, avisar el responsable i trucar al número únic europeu d’emergències. El codi de la porta de sortida de la sala de control coincideix amb aquest número.`]};
+const ENDS={perf:[`Escapada impecable`,`OR`,3,`Heu sortit de l’oficina sense exposicions greus: heu identificat els perills, protegit les persones i comunicat l’emergència segons el protocol. L’equip d’intervenció us posa d’exemple.`],
+sat:[`Sortida amb ensurts`,`PLATA`,2,`Heu escapat, però alguns errors podrien haver tingut conseqüències. Reviseu els avisos de cada sala i torneu-ho a provar per aconseguir l’escapada perfecta.`],
+emer:[`Evacuació d’emergència`,`BRONZE`,1,`Heu completat el recorregut, però amb massa contaminació o massa errors: us deriven al servei mèdic per a descontaminació i seguiment. Repasseu els EPI i els protocols.`],
+fail:[`Missió fallida`,`—`,0,`S’ha esgotat el temps i el gas ha omplert l’oficina. L’equip d’emergència ha hagut d’intervenir des de fora. Torneu-ho a provar: ara coneixeu el recorregut.`]};
+const fmt=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,`0`)}`;
+const stg=()=>ROOMS[S.r].st[S.s];
+const ico=(r,w)=>sg(r.ic[0],r.ic[1],`width="${w}" height="${w}"`);
+function ov(h){const o=$(`#ov`);$(`#ovc`).innerHTML=h;o.hidden=!h;if(h){const b=o.querySelector(`button`);if(b)b.focus()}}
+const cl=()=>ov(``);
+function dr(){bp(200,.1);setTimeout(()=>bp(420,.15),120);setTimeout(()=>bp(740,.25),280)}
+function alarm(){[0,350,700].forEach(d=>setTimeout(()=>{bp(880,.25);setTimeout(()=>bp(660,.25),160)},d))}
+function fx(){const d=document.createElement(`div`);d.className=`fx`;document.body.appendChild(d);setTimeout(()=>d.remove(),900)}
+function radio(w,m){const d=$(`#rd`);d.innerHTML=`<b>RÀDIO · ${w}</b><br>${m}`;d.className=`toast on`;bp(1000,.06);clearTimeout(S&&S.rt);if(S)S.rt=setTimeout(()=>d.className=`toast`,6000)}
+function menu(){clearInterval(timer);S=null;gas(0);cl();document.body.classList.remove(`alarm`);$(`#app`).innerHTML=`<div class="stripe"></div>
+<h1>Codi vermell:<br>Escape room</h1>
+<div class="strip">${G9.map(g=>sg(`clp`,g,`width="46" height="46"`)).join(``)}</div>
+<p>Un vessament de producte de neteja i un accident biològic a les oficines han activat l’alarma. Les portes estan segellades i esteu atrapats. Supereu cinc sales, reuniu les cinc lletres i obriu la sortida abans que s’esgoti el temps i que el gas ompli l’oficina.</p>
+<div class="card"><h2>Tria el nivell</h2><div class="lvs">${Object.keys(LV).map(k=>`<button class="lv" onclick="start('${k}')">${sg(LV[k].s[0],LV[k].s[1],`width="40" height="40"`)}<span class="hd">${LV[k].n}</span><span class="mut">${LV[k].d}</span></button>`).join(``)}</div></div>
+<p class="mut">Pictogrames: Reglament (CE) 1272/2008 (CLP). Senyals: Directiva 92/58/CEE (RD 485/1997). Dibuixos SVG propis, fidels a formes i colors. Esc = pausa.</p>`}
+function start(k){alarm();$(`#app`).innerHTML=`<div class="stripe"></div><div class="cine"><i class="siren"></i><p class="ln" style="--d:.3s"><b>ALARMA · OFICINES CENTRALS · NIVELL 3</b></p><p class="ln" style="--d:1.5s">02:47. Un vessament de producte de neteja al magatzem i un accident amb una agulla a la sala de reunions han activat els protocols d’emergència.</p><p class="ln" style="--d:3s">Les portes s’han segellat. Esteu atrapats a l’interior, amb el gas pujant pels passadissos.</p><p class="ln rad" style="--d:4.5s"><b>RÀDIO · Marta, recepció</b><br>«M’escolteu? Cada zona té un panell: identifiqueu els perills i protegiu-vos. Trobareu objectes i documents que us caldran. No improviseu amb res que no conegueu.»</p><button class="btn" onclick="begin('${k}')">Entrar a l’oficina · ${LV[k].n}</button><button class="btn alt" onclick="menu()">Enrere</button></div>`}
+function begin(k){const l=LV[k];S={k,t:l.t,h:l.h,r:0,L:[],e:0,hu:0,over:0,pz:0,c:0,cx:0,inv:[]};clearInterval(timer);timer=setInterval(tick,1000);bp(440);
+$(`#app`).innerHTML=`<div class="stripe"></div><div class="hud"><span class="tm" id="tm"></span><span id="rm"></span><span id="hn"></span><span class="lt" id="lt"></span><button class="hb" onclick="inv()">Motxilla (<span id="ic">0</span>)</button><button class="hb" onclick="pz()">Pausa</button><button class="hb" onclick="snd=!snd;this.textContent=snd?'So: sí':'So: no'">So: sí</button><div class="bars"><label>Gas<div class="gb"><b id="gb"></b></div></label><label>Contaminació<div class="gb"><b class="cb" id="cb"></b></div></label></div></div><div id="stage"></div>`;plan()}
+function tick(){if(S.over||S.pz)return;S.t--;if(S.t<=0){S.t=0;end(0)}hud();if(S.t==120)radio(`Marta`,`Queden dos minuts! El gas puja de pressa.`);if(S.t<30&&!S.over)bp(300,.05)}
+function hud(){const tm=$(`#tm`);if(!tm||!S)return;const p=100-S.t/LV[S.k].t*100;tm.textContent=`⏱ ${fmt(S.t)}`;tm.className=`tm${S.t<60?` low`:``}`;document.body.classList.toggle(`alarm`,S.t<60);
+$(`#rm`).textContent=S.r<5?`Sala ${S.r+1} de 5`:`Porta final`;$(`#hn`).textContent=`Pistes: ${S.h}`;$(`#ic`).textContent=S.inv.length;$(`#gb`).style.width=p+`%`;$(`#cb`).style.width=S.c+`%`;gas(p);
+$(`#lt`).innerHTML=ROOMS.map((r,i)=>`<i class="${S.L[i]?`on`:``}">${S.L[i]||`?`}</i>`).join(``)}
+function flash(m){const d=document.createElement(`div`);d.id=`fl`;d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),900)}
+function pen(w=10){if(S.over)return;const p=LV[S.k].p;S.e++;bp(160,.25);if(p){S.t=Math.max(0,S.t-p);flash(`−${p} s`)}else flash(`Error`);
+S.c=Math.min(100,S.c+w*(S.inv.includes(`epi`)?.5:1));if(S.c>=100){S.cx++;S.t=Math.max(0,S.t-60);S.c=40;flash(`Contaminació màxima: −60 s`);radio(`Marta`,`Contaminació màxima! Descontaminació forçada: perdeu 60 s.`)}else if(S.e==4)radio(`Marta`,`Aneu amb compte: massa errors. Una decisió equivocada pot contaminar-vos.`);
+if(S.t<=0)end(0);else hud()}
+function pz(){if(!S||S.over)return;S.pz=!S.pz;ov(S.pz?`<h2>Joc en pausa</h2><p>El temps i el gas estan aturats.</p><button class="btn" onclick="pz()">Reprendre</button>`:``)}
+function inv(){if(!S||S.over)return;ov(`<h2>Motxilla</h2>${S.inv.length?S.inv.map(i=>{const it=ITEMS[i];return `<div class="it"><b>${it[0]}</b><span class="mut">${it[1]}</span>${it[2]?`<button class="btn alt" onclick="doc('${i}')">Llegir</button>`:``}</div>`}).join(``):`<p>Encara no teniu cap objecte.</p>`}<button class="btn" onclick="cl()">Tancar</button>`)}
+function doc(i){ov(`<h2>${ITEMS[i][0]}</h2><div class="box">${ITEMS[i][2]}</div><button class="btn" onclick="inv()">Tornar</button>`)}
+document.addEventListener(`keydown`,e=>{if(e.key==`Escape`&&S&&!S.over){if(!$(`#ov`).hidden&&!S.pz)cl();else pz()}});
+function plan(){hud();const T=[...ROOMS.map((r,i)=>[i,r.n,ico(r,40)]),[5,`Porta de sortida`,sg(`safe`,`exit`,`width="40" height="40"`)]];
+$(`#stage`).innerHTML=`<div class="card"><h2>Mapa de l’oficina</h2><p class="mut">Les sales es desbloquegen a mesura que avanceu. Cada porta requereix l’objecte que heu trobat a la sala anterior.</p><div class="plan">${T.map(([i,n,ic])=>`<button class="rt ${i<S.r?`done`:i==S.r?`cur`:`lk`}"${i==S.r?``:` disabled`} onclick="enter(${i})"><span>${ic}</span><b>${n}</b><small>${i<S.r?`Superada · lletra ${ROOMS[i].l}`:i==S.r?(REQ[i]?`Es fa servir: ${ITEMS[REQ[i]][0]}`:i==5?`Introduïu la paraula`:`Entrada oberta`):`Bloquejada`}</small></button>`).join(``)}</div></div>`}
+function enter(i){if(!S||S.over)return;if(i!=S.r)return flash(`Sala bloquejada`);if(REQ[i]&&!S.inv.includes(REQ[i]))return flash(`Us falta: ${ITEMS[REQ[i]][0]}`);dr();fx();if(REQ[i])flash(`S’usa: ${ITEMS[REQ[i]][0]}`);if(i==5){S.code=[];S.keys=sh(ROOMS.map(r=>r.l));return kp()}show()}
+function show(){S.s=0;hud();const R=ROOMS[S.r];$(`#stage`).innerHTML=`<div class="card"><div class="rb">${ico(R,54)}<h2>${R.n}</h2></div><p>${R.s}</p><div class="rad"><b>RÀDIO · ${R.rd[0]}</b><br>${R.rd[1]}</div><div id="body"></div><div id="hint"></div><button class="btn alt" onclick="hint()">Demanar pista</button></div>`;ini()}
+function ini(){S.qi=0;S.opts=null;S.ord=[];S.pick=null;S.ok={};S.cd=``;S.fnd=[];S.sq=[];$(`#hint`).innerHTML=``;body()}
+function nxt(){S.c=Math.max(0,S.c-8);hud();S.s++;S.s>=ROOMS[S.r].st.length?done():ini()}
+function body(){const t=stg();$(`#body`).innerHTML=`<div class="mut ins">Prova ${S.s+1} de ${ROOMS[S.r].st.length} · Instruccions</div>`+{quiz:qz,multi:mu,order:od,match:mt,scene:sc,code:cdp,sym:sy}[t.t]()}
+function fb(m){const f=$(`#fb`);if(f)f.textContent=m}
+function qz(){const t=stg(),q=t.qs[S.qi];if(!S.opts)S.opts=sh(q.o.map((x,i)=>[x,i==q.a]));
+return `<div style="text-align:center">${q.g||``}</div><p class="q">${q.q}</p><div class="opts">${S.opts.map((o,i)=>`<button class="opt" id="o${i}" onclick="pick(${i})">${o[0]}</button>`).join(``)}</div><p id="fb" class="mut"></p><p class="mut">Situació ${S.qi+1} de ${t.qs.length}</p>`}
+function pick(i){const o=S.opts[i],b=$(`#o${i}`),t=stg(),q=t.qs[S.qi];if(o[1]){bp(660);b.classList.add(`ok`);document.querySelectorAll(`.opt`).forEach(x=>x.disabled=true);S.qi++;S.opts=null;setTimeout(()=>S.qi>=t.qs.length?nxt():body(),700)}else{b.classList.add(`bad`);b.disabled=true;pen(q.c);fb(S.k==`d`?`Decisió incorrecta.`:q.f)}}
+function mu(){const t=stg();if(!S.opts)S.opts=sh(t.o);return `<p class="q">${t.q}</p>${t.box?`<div class="box">${t.box}</div>`:``}<div class="tiles">${S.opts.map((o,i)=>`<label class="opt tile"><input type="checkbox" id="c${i}">${o[0]?`<span class="ic">${o[0]}</span>`:``}<span>${o[1]}</span></label>`).join(``)}</div><button class="btn" onclick="chk()">Comprova</button><p id="fb" class="mut"></p>`}
+function chk(){const w=S.opts.filter((o,i)=>$(`#c${i}`).checked!=!!o[2]);if(!w.length){bp(660);return nxt()}pen();fb(S.k==`d`?`Hi ha errors. Reviseu la selecció.`:(w.find(o=>o[3])||[])[3]||`Teniu ${w.length} opció${w.length>1?`ns`:``} malament.`)}
+function od(){const t=stg();if(!S.opts)S.opts=sh(t.st.map((x,i)=>[x,i]));
+return `<p class="q">${t.q}</p><div class="opts">${S.opts.map((o,i)=>{const n=S.ord.indexOf(i);return `<button class="opt${n>=0?` ok`:``}"${n>=0?` disabled`:``} onclick="ps(${i})">${n>=0?`<b>${n+1}.</b> `:``}${o[0]}</button>`}).join(``)}</div>`}
+function ps(i){if(S.opts[i][1]===S.ord.length){bp(660);S.ord.push(i);S.ord.length==S.opts.length?nxt():body()}else pen()}
+function mt(){const t=stg();if(!S.opts)S.opts=sh(t.tg);
+return `<p class="q">${t.q}</p><div class="mt"><div class="col">${t.it.map(([id,h])=>`<button class="mi${t.multi?` t`:``}${S.ok[id]?` ok`:``}${S.pick==id?` sel`:``}"${S.ok[id]?` disabled`:``} draggable="true" ondragstart="S.pick='${id}'" onclick="S.pick='${id}';body()">${h}${t.lab?`<small>${S.ok[id]?t.lab(id):``}</small>`:``}</button>`).join(``)}</div><div class="col">${S.opts.map(([id,l])=>`<button class="opt${!t.multi&&S.ok[id]?` ok`:``}" ondragover="event.preventDefault()" ondrop="tg('${id}')" onclick="tg('${id}')">${l}</button>`).join(``)}</div></div><p id="fb" class="mut"></p>`}
+function tg(id){const t=stg();if(!S.pick){flash(`Trieu primer un element`);return}
+if(t.a[S.pick]==id){S.ok[S.pick]=1;bp(660);S.pick=null;body();if(Object.keys(t.a).every(k=>S.ok[k]))setTimeout(nxt,800)}else{const pk=S.pick;S.pick=null;pen();if(!S.over){body();fb(S.k==`d`?`No és correcte.`:MEAN[pk]?`Aquest pictograma significa: ${MEAN[pk]}.`:`Aquest element no va en aquest contenidor: repasseu el perill que representa.`)}}}
+function sc(){return `<p class="q">${stg().q} <b>${S.fnd.length}/5</b></p><svg class="scene" viewBox="0 0 600 300" role="group" aria-label="Despatx d’administració">${LAB}${HS.map((h,i)=>`<rect class="hs${S.fnd.includes(i)?` f`:``}" tabindex="0" role="button" aria-label="Zona ${i+1}" x="${h[0]-8}" y="${h[1]-8}" width="${h[2]+16}" height="${h[3]+16}" onclick="hs(${i})" onkeydown="if(event.key=='Enter'||event.key==' ')hs(${i})"/>`).join(``)}</svg><p id="fb" class="mut"></p>`}
+function hs(i){const h=HS[i];if(S.fnd.includes(i))return;if(h[4]){S.fnd.push(i);bp(660);body();fb(h[5]);if(S.fnd.length==5)setTimeout(nxt,1800)}else{pen(5);if(!S.over)fb(S.k==`d`?`Això no és un error.`:h[5])}}
+function cdp(){const t=stg();return `<p class="q">${t.q}</p>${t.ref?`<div class="strip">${t.ref}</div>`:``}<div class="slots">${[...t.code].map((_,i)=>`<i>${S.cd[i]||``}</i>`).join(``)}</div><div class="pad">${[1,2,3,4,5,6,7,8,9,`⌫`,0,`OK`].map(k=>`<button class="btn key" onclick="kc('${k}')">${k}</button>`).join(``)}</div><p id="fb" class="mut"></p>`}
+function kc(k){const t=stg();if(k==`⌫`)S.cd=S.cd.slice(0,-1);else if(k==`OK`){if(S.cd==t.code){bp(880);return nxt()}pen(5);S.cd=``;if(!S.over){body();fb(`Codi incorrecte. Repasseu els documents de la motxilla.`)}return}else if(S.cd.length<t.code.length)S.cd+=k;if(!S.over)body()}
+function sy(){const t=stg();if(!S.opts)S.opts=sh(t.o.map((x,i)=>[x,i]));
+return `<p class="q">${t.q}</p><div class="slots">${t.a.map((_,i)=>`<i>${S.sq[i]!=null?sg(t.o[S.sq[i]][0],t.o[S.sq[i]][1],`width="40" height="40"`):``}</i>`).join(``)}</div><div class="strip" style="justify-content:center">${S.opts.map(([x,i])=>`<button class="mi pk" aria-label="Símbol: ${x[2]}" onclick="sk(${i})">${sg(x[0],x[1],`width="56" height="56"`)}</button>`).join(``)}</div><p id="fb" class="mut"></p>`}
+function sk(i){const t=stg();if(t.a[S.sq.length]==i){bp(660);S.sq.push(i);body();if(S.sq.length==t.a.length)setTimeout(nxt,600)}else{S.sq=[];pen();if(!S.over){body();fb(`Seqüència incorrecta: advertència = triangle groc; obligació = cercle blau; prohibició = cercle amb franja vermella.`)}}}
+function hint(){if(!$(`#hint`))return flash(`Entreu a una sala`);if(S.over||S.h<=0){flash(`Sense pistes`);return}S.h--;S.hu++;hud();$(`#hint`).innerHTML=`<div class="hint">${S.r<5?stg().h:`És el que cal fer, amb calma i en ordre, quan sona l’alarma: un verb de cinc lletres.`}</div>`}
+function done(){const R=ROOMS[S.r],rw=R.rw||[];S.L[S.r]=R.l;rw.forEach(i=>{if(!S.inv.includes(i))S.inv.push(i)});bp(880,.3);dr();fx();hud();
+$(`#stage`).innerHTML=`<div class="card"><h2>Sala superada</h2><p>El tauler mostra una lletra:</p><div class="big">${R.l}</div>${rw.length?`<p><b>Objectes obtinguts:</b> ${rw.map(i=>ITEMS[i][0]).join(`, `)}. Són a la motxilla.</p>`:``}<p><b>Per què és correcte:</b> ${R.e}</p><p><b>Mesura preventiva:</b> ${R.m}</p><button class="btn" onclick="next()">Tornar al mapa</button></div>`}
+function next(){S.r++;plan()}
+function kp(){hud();$(`#stage`).innerHTML=`<div class="card"><div class="rb">${sg(`safe`,`exit`,`width="54" height="54"`)}<h2>Porta final</h2></div><p>La serradura demana una paraula. Ordeneu les cinc lletres que heu reunit i formeu el verb que tothom vol complir.</p><div class="slots">${[0,1,2,3,4].map(i=>`<i>${S.code[i]!=null?S.keys[S.code[i]]:``}</i>`).join(``)}</div><div class="keys">${S.keys.map((k,i)=>`<button class="btn key" ${S.code.includes(i)?`disabled`:``} onclick="S.code.push(${i});kp()">${k}</button>`).join(``)}</div><div style="text-align:center"><button class="btn alt" onclick="S.code.pop();kp()">Esborra</button><button class="btn" onclick="door()" ${S.code.length<5?`disabled`:``}>Obre</button></div><div id="hint"></div><button class="btn alt" onclick="hint()">Demana una pista</button></div>`}
+function door(){if(S.code.map(i=>S.keys[i]).join(``)==`FUGIR`)end(1);else{pen();S.code=[];if(!S.over)kp()}}
+function end(w){if(S.over)return;S.over=1;clearInterval(timer);cl();gas(w?0:100);document.body.classList.remove(`alarm`);const rooms=S.L.filter(Boolean).length;
+const sc=Math.max(0,rooms*1000+S.t*2+(w?2000:0)-S.e*100-S.hu*150-S.cx*400-Math.round(S.c)*5);
+const f=!w?`fail`:(S.e<=2&&S.hu<=1&&!S.cx&&S.c<30)?`perf`:(S.cx||S.e>8||S.c>=60)?`emer`:`sat`,E=ENDS[f];S.end=f;S.sc=sc;w?dr():bp(120,.5);
+$(`#app`).innerHTML=`<div class="stripe"></div><h1 class="${f}">${E[0]}</h1><div class="card"><div class="medal m${E[2]}"><b>${E[1]}</b></div><p class="hd" style="font-size:2.4rem;text-align:center" aria-label="${E[2]} de 3 estrelles">${`★`.repeat(E[2])}${`☆`.repeat(3-E[2])}</p><p>${E[3]}</p><div class="big" style="font-size:3rem">${sc} punts</div><ul class="rc"><li>Sales superades: ${rooms} de 5</li><li>Temps restant: ${fmt(S.t)}</li><li>Errors: ${S.e} · Pistes usades: ${S.hu}</li><li>Contaminació final: ${Math.round(S.c)} % · Descontaminacions forçades: ${S.cx}</li></ul>
+<h2 style="margin-top:14px">Què cal recordar</h2><ul class="rc">${ROOMS.map(r=>`<li>${r.e} <b>Mesura:</b> ${r.m}</li>`).join(``)}</ul>
+<button class="btn" onclick="menu()">Tornar a jugar</button></div>`}
+menu();
+</script>
+</body>
+</html>
